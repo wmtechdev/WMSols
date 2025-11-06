@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WMSols | AI & Full Stack Development</title>
+    <link rel="icon" type="image/png" href="./m_logo.png" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // NOTE: Tailwind config must remain in the HTML file before the first use of Tailwind classes
+      tailwind.config = {
+        darkMode: "class", // Enable dark mode via class
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              primary: "#10b981", // Emerald 500
+              "primary-dark": "#059669", // Emerald 600
+              "gray-light": "#f3f4f6", // Lighter for backgrounds
+              "dark-bg": "#1f2937", // Dark background (Used for sections)
+              "dark-card": "#374151", // Dark card background
+              "dark-body": "#111827", // Even darker for body background
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body
+    class="font-sans text-gray-900 bg-white dark:bg-dark-body transition-colors duration-500"
+  >
+    <header
+      id="main-header"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white dark:bg-gray-800 dark:text-gray-100"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex justify-between items-center py-4 md:justify-start md:space-x-10"
+        >
+          <div class="flex justify-start lg:w-0 lg:flex-1">
+            <a
+              href="index.html"
+              class="text-2xl font-extrabold text-black dark:text-white tracking-tighter"
+            >
+              WM<span class="text-primary">Sols</span>
+            </a>
+          </div>
+
+          <nav class="hidden md:flex space-x-10 items-center">
+            <a
+              href="services.html"
+              class="text-base font-medium text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition duration-150"
+              >Services</a
+            >
+            <a
+              href="projects.html"
+              class="text-base font-medium text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition duration-150"
+              >Projects</a
+            >
+            <a
+              href="about.html"
+              class="text-base font-medium text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition duration-150"
+              >About Us</a
+            >
+            <a
+              href="contact.html"
+              class="text-base font-medium text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition duration-150"
+              >Contact</a
+            >
+          </nav>
+
+          <div class="flex items-center justify-end md:flex-1 lg:w-0 space-x-4">
+            <button
+              id="dark-mode-toggle"
+              class="p-2 rounded-full text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-primary transition duration-300 focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              <svg
+                id="sun-icon"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+              <svg
+                id="moon-icon"
+                class="h-6 w-6 hidden"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                />
+              </svg>
+            </button>
+
+            <button
+              id="-open-contact-modal"
+              class="hidden md:flex space-x-10 ml-2 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-full shadow-md text-base font-medium text-white bg-primary hover:bg-primary-dark transition duration-300 transform hover:scale-[1.03]"
+            >
+              Request a Free Consultation
+            </button>
+
+            <div class="md:hidden">
+              <button
+                id="mobile-menu-button"
+                type="button"
+                class="bg-white dark:bg-gray-800 rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+                aria-expanded="false"
+              >
+                <span class="sr-only">Open menu</span>
+                <svg
+                  class="h-6 w-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden absolute top-full inset-x-0 p-2 transition transform origin-top-right md:hidden bg-white dark:bg-gray-700 shadow-xl rounded-b-lg"
+      >
+        <div
+          class="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 divide-y-2 divide-gray-50 dark:divide-gray-600"
+        >
+          <div class="py-3 px-4">
+            <nav class="grid gap-y-4">
+              <a
+                href="services.html"
+                class="text-base font-medium text-gray-900 dark:text-gray-100 hover:text-primary"
+                >Services</a
+              >
+              <a
+                href="projects.html"
+                class="text-base font-medium text-gray-900 dark:text-gray-100 hover:text-primary"
+                >Projects</a
+              >
+              <a
+                href="About.css"
+                class="text-base font-medium text-gray-900 dark:text-gray-100 hover:text-primary"
+                >About Us</a
+              >
+              <a
+                href="contact.html"
+                class="text-base font-medium text-gray-900 dark:text-gray-100 hover:text-primary"
+                >Contact</a
+              >
+              <button
+                id="mobile-open-contact-modal"
+                class="w-full text-center mt-2 px-4 py-2 border border-transparent rounded-full shadow-sm text-base font-medium text-white bg-primary hover:bg-primary-dark transition duration-300"
+              >
+                Request a Free Consultation
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="pt-[76px] overflow-hidden">
+      <section
+        id="hero"
+        class="relative bg-light dark:bg-dark-bg transition-colors duration-500 pt-12 pb-24 sm:py-24"
+      >
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center"
+        >
+          <div class="text-center md:text-left fade-in">
+            <span
+              class="inline-block py-1 px-3 text-sm font-semibold tracking-wider text-primary bg-primary/10 rounded-full mb-3"
+            >
+              The Future of Development
+            </span>
+            <h1
+              class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight dark:text-white"
+            >
+              We Engineer <span class="text-primary">AI-Powered</span> Solutions
+              That Scale.
+            </h1>
+            <p
+              class="mt-5 text-xl text-gray-600 dark:text-gray-300 max-w-lg mx-auto md:mx-0"
+            >
+              From bespoke mobile applications to complex full-stack platforms,
+              we integrate cutting-edge AI to future-proof your business.
+            </p>
+            <div class="mt-8 flex justify-center md:justify-start space-x-3">
+              <button
+                id="hero-open-contact-modal"
+                class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-xl text-white bg-primary hover:bg-primary-dark transition duration-300 transform hover:scale-[1.05]"
+              >
+                Start Your Project
+              </button>
+              <a
+                href="#services"
+                class="inline-flex items-center justify-center px-8 py-3 border border-gray-300 dark:border-gray-600 text-base font-medium rounded-full text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 transition duration-300 transform hover:scale-[1.05]"
+              >
+                Explore Services
+              </a>
+            </div>
+          </div>
+
+          <div class="hidden md:block fade-in">
+            <lottie-player
+              src="./womenWeb1.json"
+              background="transparent"
+              speed="1"
+              style="width: 100%; height: auto"
+              loop
+              autoplay
+            ></lottie-player>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="services"
+        class="py-20 sm:py-32 bg-gray-light dark:bg-gray-900 transition-colors duration-500"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto fade-in">
+            <span class="text-sm font-semibold tracking-wider text-primary"
+              >OUR EXPERTISE</span
+            >
+            <h2
+              class="mt-2 text-3xl font-extrabold sm:text-4xl tracking-tight dark:text-white"
+            >
+              Comprehensive
+              <span class="text-primary">Development Services</span>
+            </h2>
+          </div>
+
+          <div class="mt-16 grid gap-12 lg:grid-cols-3 lg:gap-8">
+            <div
+              class="p-8 bg-white dark:bg-dark-card rounded-xl shadow-xl border-t-4 border-primary hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 fade-in"
+            >
+              <div
+                class="flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-primary/10 text-primary"
+              >
+                <svg
+                  class="h-8 w-8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M10 2h4a2 2 0 012 2v2h2a2 2 0 012 2v10a2 2 0 01-2 2h-2v2a2 2 0 01-2 2h-4a2 2 0 01-2-2v-2H6a2 2 0 01-2-2V8a2 2 0 012-2h2V4a2 2 0 012-2z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 12h6M9 16h6"
+                  />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white">
+                AI-Powered Mobile App Development
+              </h3>
+              <p class="mt-4 text-gray-600 dark:text-gray-300">
+                Building native and cross-platform (iOS & Android) apps with
+                integrated AI features like personalized recommendations,
+                predictive analytics, and natural language processing.
+              </p>
+            </div>
+
+            <div
+              class="p-8 bg-white dark:bg-dark-card rounded-xl shadow-xl border-t-4 border-primary hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 fade-in"
+              style="transition-delay: 0.1s"
+            >
+              <div
+                class="flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-primary/10 text-primary"
+              >
+                <svg
+                  class="h-8 w-8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M3 5h18M3 10h18M3 15h18M3 20h18"
+                  />
+                  <circle cx="7" cy="5" r="1.5" fill="currentColor" />
+                  <circle cx="12" cy="5" r="1.5" fill="currentColor" />
+                  <circle cx="17" cy="5" r="1.5" fill="currentColor" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white">
+                Website Full Stack Development
+              </h3>
+              <p class="mt-4 text-gray-600 dark:text-gray-300">
+                Complete end-to-end development of robust, high-performance web
+                applications, from modern front-end interfaces to scalable,
+                secure back-end APIs.
+              </p>
+            </div>
+
+            <div
+              class="p-8 bg-white dark:bg-dark-card rounded-xl shadow-xl border-t-4 border-primary hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 fade-in"
+              style="transition-delay: 0.2s"
+            >
+              <div
+                class="flex items-center justify-center h-16 w-16 mb-6 rounded-full bg-primary/10 text-primary"
+              >
+                <svg
+                  class="h-8 w-8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect x="5" y="5" width="14" height="14" rx="2" ry="2" />
+                  <line x1="9" y1="9" x2="9" y2="9.01" />
+                  <line x1="15" y1="9" x2="15" y2="9.01" />
+                  <line x1="9" y1="15" x2="9" y2="15.01" />
+                  <line x1="15" y1="15" x2="15" y2="15.01" />
+
+                  <path d="M19 19L22 19" />
+                  <path d="M19 15L22 15" />
+                  <path d="M19 11L22 11" />
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white">
+                Custom AI Integration
+              </h3>
+              <p class="mt-4 text-gray-600 dark:text-gray-300">
+                Deploying specialized models for tasks like predictive
+                maintenance, natural language generation, computer vision, and
+                data anomaly detection into existing systems.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="py-20 sm:py-32 bg-light dark:bg-dark-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto fade-in">
+            <h2
+              class="text-3xl font-extrabold sm:text-4xl tracking-tight text-dark dark:text-white"
+            >
+              A Modern Approach to
+              <span class="text-primary">Digital Transformation</span>
+            </h2>
+            <p class="mt-4 text-xl text-gray-800 dark:text-gray-200">
+              We are a collective of elite developers and data scientists
+              committed to delivering exceptional quality and measurable
+              business impact through technology.
+            </p>
+          </div>
+
+          <div class="mt-16 grid gap-12 lg:grid-cols-3 lg:gap-8">
+            <div
+              class="p-6 bg-gray-light rounded-xl shadow-lg hover:shadow-2xl transition duration-300 fade-in dark:bg-gray-900"
+              style="
+                transition-delay: 0.2s;
+                box-shadow: 0 10px 15px -3px #10b981, 0 4px 6px -2px #10b981;
+              "
+            >
+              <div
+                class="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-white"
+              >
+                <svg
+                  class="h-6 w-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="mt-5 text-xl font-semibold text-gray-800 dark:text-white"
+              >
+                Pixel-Perfect Code
+              </h3>
+              <p class="mt-3 text-base text-gray-600 dark:gray-200">
+                We prioritize clean, well-documented codebases that are
+                scalable, maintainable, and deployable across any modern
+                infrastructure.
+              </p>
+            </div>
+
+            <div
+              class="p-6 bg-gray-light rounded-xl shadow-lg hover:shadow-2xl transition duration-300 fade-in dark:bg-gray-900"
+              style="
+                transition-delay: 0.2s;
+                box-shadow: 0 10px 15px -3px #10b981, 0 4px 6px -2px #10b981;
+              "
+            >
+              <div
+                class="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-white"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-8 w-8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M7 7l3 3m4-3l3 3m-10 4l3 3m4-3l3 3"
+                  />
+                </svg>
+              </div>
+              <h3
+                class="mt-5 text-xl font-semibold text-gray-800 dark:text-white"
+              >
+                Intelligence by Design
+              </h3>
+              <p class="mt-3 text-base text-gray-600 dark:gray-200">
+                Embedding AI and machine learning models directly into your
+                business logic for smarter decisions and automated workflows.
+              </p>
+            </div>
+
+            <div
+              class="p-6 bg-gray-light rounded-xl shadow-lg hover:shadow-2xl transition duration-300 fade-in dark:bg-gray-900"
+              style="
+                transition-delay: 0.2s;
+                box-shadow: 0 10px 15px 0px #10b981, 0 4px 6px -2px #10b981;
+              "
+            >
+              <div
+                class="flex items-center justify-center h-12 w-12 rounded-full bg-primary text-white"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M12 2L15 6L12 20L9 6L12 2Z" />
+                  <path d="M15 6L18 9V15L15 12" />
+                  <path d="M9 6L6 9V15L9 12" />
+                  <circle cx="12" cy="7" r="1.5" />
+                  <path d="M10 20L12 22L14 20" />
+                  <path d="M10.5 20.5L12 23.5L13.5 20.5" />
+                </svg>
+              </div>
+              <h3
+                class="mt-5 text-xl font-semibold text-gray-800 dark:text-white"
+              >
+                Rapid Deployment
+              </h3>
+              <p class="mt-3 text-base text-gray-600 dark:gray-200">
+                We utilize Agile and DevOps practices to deliver value early and
+                continuously, accelerating your time-to-market.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="projects"
+        class="py-20 sm:py-32 bg-gray-light dark:bg-gray-800 transition-colors duration-500 dark:bg-gray-900"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto fade-in">
+            <span class="text-sm font-semibold tracking-wider text-primary"
+              >OUR WORK</span
+            >
+            <h2
+              class="mt-2 text-3xl font-extrabold sm:text-4xl tracking-tight dark:text-white"
+            >
+              Featured <span class="text-primary">Projects & Cases</span>
+            </h2>
+            <p class="mt-4 text-lg text-gray-500 dark:text-gray-300">
+              A showcase of recent success stories in mobile AI and complex web
+              platform engineering.
+            </p>
+          </div>
+
+          <div class="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <div
+              class="rounded-xl bg-white dark:bg-dark-card shadow-xl overflow-hidden group hover:shadow-primary/30 transition duration-300 transform hover:-translate-y-2 fade-in"
+            >
+              <div
+                class="h-48 bg-gray-200 dark:bg-dark-card/50 flex items-center justify-center relative"
+              >
+                <img
+                  src="https://placehold.co/600x400/10b981/ffffff?text=Predictive+Commerce"
+                  onerror="this.src='https://placehold.co/600x400/10b981/ffffff?text=Predictive+Commerce';"
+                  alt="AI Chatbot Project"
+                  class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span
+                  class="absolute top-3 right-3 text-xs font-semibold px-2 py-1 bg-primary text-white rounded-lg"
+                  >AI / Full Stack</span
+                >
+              </div>
+              <div class="p-5 bg-white dark:bg-dark-card dark:text-white">
+                <h3 class="text-xl font-bold">Predictive E-Commerce</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  Full-stack platform with integrated ML for demand forecasting.
+                </p>
+                <a
+                  href="#"
+                  class="mt-3 text-primary font-semibold text-sm flex items-center hover:underline"
+                  >View Case Study &rarr;</a
+                >
+              </div>
+            </div>
+
+            <div
+              class="rounded-xl bg-white dark:bg-dark-card shadow-xl overflow-hidden group hover:shadow-primary/30 transition duration-300 transform hover:-translate-y-2 fade-in"
+              style="transition-delay: 0.1s"
+            >
+              <div
+                class="h-48 bg-gray-200 dark:bg-dark-card/50 flex items-center justify-center relative"
+              >
+                <img
+                  src="https://placehold.co/600x400/059669/ffffff?text=Monitoring"
+                  onerror="this.src='https://placehold.co/600x400/059669/ffffff?text=Monitoring';"
+                  alt="Dashboard Project"
+                  class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span
+                  class="absolute top-3 right-3 text-xs font-semibold px-2 py-1 bg-primary text-white rounded-lg"
+                  >Web Portal</span
+                >
+              </div>
+              <div class="p-5 bg-white dark:bg-dark-card dark:text-white">
+                <h3 class="text-xl font-bold">Real-time Dashboard</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  High-performance web dashboard for streaming sensor data and
+                  analytics.
+                </p>
+                <a
+                  href="#"
+                  class="mt-3 text-primary font-semibold text-sm flex items-center hover:underline"
+                  >View Case Study &rarr;</a
+                >
+              </div>
+            </div>
+
+            <div
+              class="rounded-xl bg-white dark:bg-dark-card shadow-xl overflow-hidden group hover:shadow-primary/30 transition duration-300 transform hover:-translate-y-2 fade-in"
+              style="transition-delay: 0.2s"
+            >
+              <div
+                class="h-48 bg-gray-200 dark:bg-dark-card/50 flex items-center justify-center relative"
+              >
+                <img
+                  src="https://placehold.co/600x400/14b8a6/ffffff?text=AI+Vision+App"
+                  onerror="this.src='https://placehold.co/600x400/14b8a6/ffffff?text=AI+Vision+App';"
+                  alt="AI App Project"
+                  class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span
+                  class="absolute top-3 right-3 text-xs font-semibold px-2 py-1 bg-primary text-white rounded-lg"
+                  >AI Mobile</span
+                >
+              </div>
+              <div class="p-5 bg-white dark:bg-dark-card dark:text-white">
+                <h3 class="text-xl font-bold">Artificail Intelligence Guide</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  Mobile app using Computer Vision for interactive visual
+                  guidance.
+                </p>
+                <a
+                  href="#"
+                  class="mt-3 text-primary font-semibold text-sm flex items-center hover:underline"
+                  >View Case Study &rarr;</a
+                >
+              </div>
+            </div>
+
+            <div
+              class="rounded-xl bg-white dark:bg-dark-card shadow-xl overflow-hidden group hover:shadow-primary/30 transition duration-300 transform hover:-translate-y-2 fade-in"
+              style="transition-delay: 0.3s"
+            >
+              <div
+                class="h-48 bg-gray-200 dark:bg-dark-card/50 flex items-center justify-center relative"
+              >
+                <img
+                  src="https://placehold.co/600x400/065f46/ffffff?text=Cloud+API"
+                  onerror="this.src='https://placehold.co/600x400/065f46/ffffff?text=Cloud+API';"
+                  alt="API Microservice Project"
+                  class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <span
+                  class="absolute top-3 right-3 text-xs font-semibold px-2 py-1 bg-primary text-white rounded-lg"
+                  >Cloud / API</span
+                >
+              </div>
+              <div class="p-5 bg-white dark:bg-dark-card dark:text-white">
+                <h3 class="text-xl font-bold">Serverless Microservice</h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                  Cloud-native development for a high-volume, low-latency data
+                  API.
+                </p>
+                <a
+                  href="#"
+                  class="mt-3 text-primary font-semibold text-sm flex items-center hover:underline"
+                  >View Case Study &rarr;</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-12 fade-in">
+            <a
+              href="projects.html"
+              class="inline-flex items-center justify-center px-6 py-3 border border-primary text-base font-medium rounded-full text-primary bg-white dark:bg-gray-800 hover:bg-primary hover:text-white transition duration-300"
+            >
+              See All 25+ Projects
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="why-us"
+        class="py-20 sm:py-32 bg-white dark:bg-gray-800 transition-colors duration-500"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="fade-in">
+              <span class="text-sm font-semibold tracking-wider text-primary"
+                >OUR ADVANTAGE</span
+              >
+              <h2
+                class="mt-2 text-3xl font-extrabold sm:text-4xl tracking-tight dark:text-white"
+              >
+                Why Clients Choose
+                <span class="text-primary">WMSols</span>
+              </h2>
+              <p class="mt-4 text-lg text-gray-500 dark:text-gray-300">
+                In a rapidly evolving digital landscape, you need a partner that
+                is not only competent but future-focused. Our methodology
+                ensures you get reliable, high-impact technology solutions.
+              </p>
+
+              <div class="mt-8 space-y-6">
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <div
+                      class="h-10 w-10 flex items-center justify-center rounded-full bg-primary/20 text-primary"
+                    >
+                      <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M5 13l4 4L19 7"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h4
+                      class="text-lg font-semibold text-gray-900 dark:text-white"
+                    >
+                      Elite Talent Pool
+                    </h4>
+                    <p class="mt-1 text-gray-600 dark:text-gray-400">
+                      Our engineers are certified experts in cloud
+                      infrastructure, modern frameworks, and machine learning.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <div class="flex-shrink-0">
+                    <div
+                      class="h-10 w-10 flex items-center justify-center rounded-full bg-primary/20 text-primary"
+                    >
+                      <svg
+                        class="h-6 w-6"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.044M4 12c0 2.37 0 4.63 0 7c0 1.104.896 2 2 2h12c1.104 0 2-.896 2-2v-7c0-2.37 0-4.63 0-7"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="ml-4">
+                    <h4
+                      class="text-lg font-semibold text-gray-900 dark:text-white"
+                    >
+                      Transparent Process
+                    </h4>
+                    <p class="mt-1 text-gray-600 dark:text-gray-400">
+                      We practice full transparency with weekly sprints, open
+                      communication, and predictable delivery schedules.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fade-in">
+              <div
+                class="w-full max-w-[500px] mx-auto h-80 rounded-xl shadow-2xl flex items-center justify-center"
+              >
+                <lottie-player
+                  src="./Business_Growth.json"
+                  background="transparent"
+                  speed="1"
+                  style="width: 100%; height: auto"
+                  loop
+                  autoplay
+                ></lottie-player>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="testimonials"
+        class="py-20 sm:py-32 bg-gray-light dark:bg-gray-900 transition-colors duration-500"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto fade-in">
+            <span class="text-sm font-semibold tracking-wider text-primary"
+              >CLIENT FEEDBACK</span
+            >
+            <h2
+              class="mt-2 text-3xl font-extrabold sm:text-4xl tracking-tight dark:text-white"
+            >
+              What Our <span class="text-primary">Partners Say</span>
+            </h2>
+          </div>
+
+          <div class="mt-16 grid gap-10 md:grid-cols-3">
+            <div
+              class="p-6 bg-white dark:bg-dark-card rounded-xl shadow-lg fade-in"
+            >
+              <p class="text-lg italic text-gray-700 dark:text-gray-200">
+                "The AI mobile app solution delivered by WMSols was a
+                game-changer. It exceeded our expectations in performance and
+                user experience."
+              </p>
+              <div class="mt-4 flex items-center">
+                <div class="flex-shrink-0">
+                  <img
+                    class="h-10 w-10 rounded-full"
+                    src="https://placehold.co/40x40/10b981/ffffff?text=JK"
+                    alt="Client Avatar"
+                  />
+                </div>
+                <div class="ml-3">
+                  <p
+                    class="text-base font-semibold text-gray-900 dark:text-white"
+                  >
+                    Jane K.
+                  </p>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">
+                    CTO, HealthTech Startup
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="p-6 bg-white dark:bg-dark-card rounded-xl shadow-lg fade-in"
+              style="transition-delay: 0.1s"
+            >
+              <p class="text-lg italic text-gray-700 dark:text-gray-200">
+                "Their full-stack expertise created a robust, scalable
+                e-commerce platform that handles our peak traffic effortlessly.
+                Truly professional."
+              </p>
+              <div class="mt-4 flex items-center">
+                <div class="flex-shrink-0">
+                  <img
+                    class="h-10 w-10 rounded-full"
+                    src="https://placehold.co/40x40/059669/ffffff?text=MS"
+                    alt="Client Avatar"
+                  />
+                </div>
+                <div class="ml-3">
+                  <p
+                    class="text-base font-semibold text-gray-900 dark:text-white"
+                  >
+                    Mark S.
+                  </p>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">
+                    Director of Digital, Retail Corp
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="p-6 bg-white dark:bg-dark-card rounded-xl shadow-lg fade-in"
+              style="transition-delay: 0.2s"
+            >
+              <p class="text-lg italic text-gray-700 dark:text-gray-200">
+                "We successfully integrated complex AI models into our legacy
+                system thanks to their meticulous planning and execution. Highly
+                recommend."
+              </p>
+              <div class="mt-4 flex items-center">
+                <div class="flex-shrink-0">
+                  <img
+                    class="h-10 w-10 rounded-full"
+                    src="https://placehold.co/40x40/14b8a6/ffffff?text=AS"
+                    alt="Client Avatar"
+                  />
+                </div>
+                <div class="ml-3">
+                  <p
+                    class="text-base font-semibold text-gray-900 dark:text-white"
+                  >
+                    Aisha S.
+                  </p>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">
+                    Head of Data Science, Logistics Firm
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 bg-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+          <h2
+            class="text-4xl font-extrabold text-white sm:text-5xl tracking-tight"
+          >
+            Ready to Build the Future?
+          </h2>
+          <p class="mt-4 text-xl text-white/90 max-w-2xl mx-auto">
+            Let's discuss your vision and see how our AI and full-stack
+            expertise can drive your next success story.
+          </p>
+          <button
+            id="cta-open-contact-modal"
+            class="mt-8 inline-flex items-center justify-center px-10 py-4 border border-transparent text-lg font-bold rounded-full shadow-2xl text-primary bg-white hover:bg-gray-100 transition duration-300 transform hover:scale-[1.05]"
+          >
+            Request a Free Consultation
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="bg-black text-gray-400 dark:bg-gray-900 dark:text-gray-400 transition-colors duration-500"
+    >
+      <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+          <div class="col-span-2 md:col-span-2">
+            <a
+              href="#hero"
+              class="text-2xl font-extrabold text-white tracking-tighter"
+            >
+              WM<span class="text-primary">Sols</span>
+            </a>
+            <p class="mt-4 text-sm max-w-xs">
+              Leading the intersection of AI and modern web development to
+              deliver scalable, intelligent software solutions worldwide.
+            </p>
+            <div id="contact" class="mt-6 space-y-2">
+              <h3
+                class="text-base font-semibold text-white tracking-wider uppercase"
+              >
+                Contact Information
+              </h3>
+              <p class="flex items-center text-sm">
+                <svg
+                  class="w-4 h-4 mr-2 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+                <a href="mailto:info@WMSols.com" class="hover:text-primary"
+                  >info@WMSols.com</a
+                >
+              </p>
+              <p class="flex items-center text-sm">
+                <svg
+                  class="w-4 h-4 mr-2 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"
+                  />
+                </svg>
+                <span>+92 (335) 518-8878</span>
+              </p>
+              <p class="flex items-center text-sm">
+                <svg
+                  class="w-4 h-4 mr-2 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <span>123 Tech Lane, Silicon Valley, CA</span>
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-sm font-semibold text-white tracking-wider uppercase"
+            >
+              Product
+            </h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li>
+                <a
+                  href="#services"
+                  class="hover:text-primary transition duration-150"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#projects"
+                  class="hover:text-primary transition duration-150"
+                  >Projects</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-primary transition duration-150"
+                  >Pricing</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-sm font-semibold text-white tracking-wider uppercase"
+            >
+              Company
+            </h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li>
+                <a
+                  href="about.html"
+                  class="hover:text-primary transition duration-150"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#why-us"
+                  class="hover:text-primary transition duration-150"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="hover:text-primary transition duration-150"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-sm font-semibold text-white tracking-wider uppercase"
+            >
+              Legal
+            </h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li>
+                <a href="#" class="hover:text-primary transition duration-150"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-primary transition duration-150"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-primary transition duration-150"
+                  >Security</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row items-center justify-between"
+        >
+          <p class="text-sm">&copy; 2025 WMSols. All rights reserved.</p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              class="text-gray-400 hover:text-primary transition duration-200"
+            >
+              <i
+                class="fa-brands fa-linkedin-in h-6 w-6 fill-currentColor text-2xl"
+              ></i>
+            </a>
+            <a
+              href="#"
+              aria-label="Twitter"
+              class="text-gray-400 hover:text-primary transition duration-200"
+            >
+              <i
+                class="fa-brands fa-x-twitter h-6 w-6 fill-currentColor text-2xl"
+              ></i>
+            </a>
+            <a
+              href="#"
+              aria-label="Dribbble"
+              class="text-gray-400 hover:text-primary transition duration-200"
+            >
+              <i
+                class="fa-brands fa-dribbble h-6 w-6 fill-currentColor text-2xl"
+              ></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="message-box"
+      class="fixed bottom-4 right-4 z-[100] p-4 rounded-lg text-white shadow-lg transform translate-x-full transition-transform duration-300"
+      role="alert"
+    >
+      <p id="message-text"></p>
+    </div>
+
+    <div
+      id="contact-modal"
+      class="hidden fixed inset-0 z-[90] modal-backdrop flex items-center justify-center p-4 transition-opacity duration-300"
+    >
+      <div
+        class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg mx-auto transform transition-transform duration-300 scale-95 opacity-0"
+        id="modal-content"
+      >
+        <div
+          class="flex justify-between items-center p-5 border-b dark:border-gray-700"
+        >
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white">
+            Request a Free Consultation
+          </h3>
+          <button
+            id="close-modal"
+            class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <form id="contact-form" class="p-5 space-y-5">
+          <input
+            type="hidden"
+            name="access_key"
+            value="949734bc-4af3-4b7b-b73d-f498b654e2b7"
+          />
+          <input
+            type="hidden"
+            name="subject"
+            value="New Consultation Request from WMSols Homepage"
+          />
+          <input type="checkbox" name="botcheck" style="display: none" />
+
+          <div>
+            <label
+              for="name"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Full Name <span class="text-red-500">*</span></label
+            >
+            <input
+              type="text"
+              name="name"
+              id="name"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            />
+          </div>
+
+          <div>
+            <label
+              for="email"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Work Email <span class="text-red-500">*</span></label
+            >
+            <input
+              type="email"
+              name="email"
+              id="email"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            />
+          </div>
+
+          <div>
+            <label
+              for="phone"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Phone # <span class="text-red-500">*</span></label
+            >
+            <input
+              type="phone"
+              name="phone"
+              id="phone"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            />
+          </div>
+
+          <div>
+            <label
+              for="service"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Service Interest <span class="text-red-500">*</span></label
+            >
+            <select
+              name="service_interest"
+              id="service"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            >
+              <option value="" disabled selected>
+                Select a primary service...
+              </option>
+              <option value="AI-Powered Mobile App Development">
+                AI-Powered Mobile App Development
+              </option>
+              <option value="Website Full Stack Development">
+                Website Full Stack Development
+              </option>
+              <option value="Custom AI Integration">
+                Custom AI Integration
+              </option>
+              <option value="General Inquiry">
+                General Inquiry / Consultation
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="message"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Project Brief / Message
+              <span class="text-red-500">*</span></label
+            >
+            <textarea
+              name="message"
+              id="message"
+              rows="4"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            id="submit-button"
+            class="w-full inline-flex justify-center py-3 px-4 border border-transparent rounded-full shadow-md text-base font-medium text-white bg-primary hover:bg-primary-dark transition duration-300 disabled:opacity-50"
+            disabled
+          >
+            <span id="submit-text">Send Request</span>
+            <svg
+              id="loading-spinner"
+              class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              ></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

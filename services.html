@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services | WMSols</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class", // Enable dark mode via class
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              primary: "#10b981", // Emerald 500
+              "primary-dark": "#059669", // Emerald 600
+              "gray-light": "#f3f4f6", // Lighter for backgrounds
+              "dark-bg": "#1f2937", // Dark background (Used for sections)
+              "dark-card": "#374151", // Dark card background
+              "dark-body": "#111827", // Even darker for body background
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="Services.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+
+  <body
+    class="font-sans text-gray-900 bg-white dark:bg-dark-body transition-colors duration-500"
+  >
+    <header
+      id="main-header"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white dark:bg-gray-800 dark:text-gray-100"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          class="flex justify-between items-center py-4 md:justify-start md:space-x-10"
+        >
+          <div class="flex justify-start lg:w-0 lg:flex-1">
+            <a
+              href="index.html"
+              class="text-2xl font-extrabold text-black dark:text-white tracking-tighter"
+            >
+              WM<span class="text-primary">Sols</span>
+            </a>
+          </div>
+
+          <nav class="hidden md:flex space-x-10 items-center">
+            <a
+              href="#"
+              class="text-base font-medium text-primary dark:text-primary transition duration-150"
+              >Services</a
+            >
+            <a
+              href="projects.html"
+              class="text-base font-medium text-gray-500 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition duration-150"
+              >Projects</a
+            >
+            <a
+              href="about.html"
+              class="text-base font-medium text-gray-500 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition duration-150"
+              >About Us</a
+            >
+            <a
+              href="contact.html"
+              class="text-base font-medium text-gray-500 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition duration-150"
+              >Contact</a
+            >
+          </nav>
+
+          <div class="flex items-center justify-end md:flex-1 lg:w-0 space-x-4">
+            <button
+              id="dark-mode-toggle"
+              class="p-2 rounded-full text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-primary transition duration-300 focus:outline-none focus:ring-2 focus:ring-primary"
+            >
+              <svg
+                id="sun-icon"
+                class="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+              <svg
+                id="moon-icon"
+                class="h-6 w-6 hidden"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                />
+              </svg>
+            </button>
+
+            <button
+              id="open-contact-modal"
+              class="hidden md:flex space-x-10 ml-2 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-full shadow-md text-base font-medium text-white bg-primary hover:bg-primary-dark transition duration-300 transform hover:scale-[1.03]"
+            >
+              Request a Free Consultation
+            </button>
+
+            <div class="md:hidden">
+              <button
+                id="mobile-menu-button"
+                type="button"
+                class="bg-white dark:bg-gray-800 rounded-md p-2 inline-flex items-center justify-center text-gray-400 hover:text-gray-500 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary"
+                aria-expanded="false"
+              >
+                <span class="sr-only">Open menu</span>
+                <svg
+                  class="h-6 w-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="mobile-menu"
+        class="hidden absolute top-full inset-x-0 p-2 transition transform origin-top-right md:hidden bg-white dark:bg-gray-700 shadow-xl rounded-b-lg"
+      >
+        <div
+          class="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 divide-y-2 divide-gray-50 dark:divide-gray-600"
+        >
+          <div class="py-3 px-4">
+            <nav class="grid gap-y-4">
+              <a
+                href="#"
+                class="text-base font-medium text-primary hover:text-primary"
+                >Services</a
+              >
+              <a
+                href="projects.html"
+                class="text-base font-medium text-gray-900 dark:text-gray-100 hover:text-primary"
+                >Projects</a
+              >
+              <a
+                href="about.html"
+                class="text-base font-medium text-gray-900 dark:text-gray-100 hover:text-primary"
+                >About Us</a
+              >
+              <a
+                href="contact.html"
+                class="text-base font-medium text-gray-900 dark:text-gray-100 hover:text-primary"
+                >Contact</a
+              >
+              <button
+                id="mobile-open-contact-modal"
+                class="w-full text-center mt-2 px-4 py-2 border border-transparent rounded-full shadow-sm text-base font-medium text-white bg-primary hover:bg-primary-dark transition duration-300"
+              >
+                Request a Free Consultation
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="pt-[76px] overflow-hidden">
+      <section
+        class="bg-gray-light dark:bg-dark-bg transition-colors duration-500 py-20 sm:py-32"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+          <span class="text-sm font-semibold tracking-wider text-primary"
+            >OUR EXPERTISE</span
+          >
+          <h1
+            class="mt-2 text-4xl font-extrabold sm:text-5xl lg:text-6xl tracking-tight dark:text-white"
+          >
+            End-to-End <span class="text-primary">Intelligent</span> Solutions
+          </h1>
+          <p
+            class="mt-4 text-xl text-gray-500 dark:text-gray-300 max-w-4xl mx-auto"
+          >
+            From conceptualizing powerful AI models to deploying scalable,
+            user-friendly web and mobile applications, we cover the full stack
+            of digital product development.
+          </p>
+          <div class="mt-8 flex justify-center space-x-4">
+            <a
+              href="#core-services"
+              class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-primary hover:bg-primary-dark transition duration-300"
+            >
+              Explore Our Offerings
+            </a>
+            <a
+              href="#engagement"
+              class="inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-base font-medium rounded-full shadow-lg text-primary bg-white dark:bg-dark-bg hover:bg-primary/10 transition duration-300 dark:hover:bg-primary/20"
+            >
+              View Engagement Models &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="core-services"
+        class="py-20 sm:py-32 bg-white dark:bg-gray-800"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <span
+              class="text-sm font-semibold tracking-wider text-primary uppercase fade-in"
+              >OUR PILLARS</span
+            >
+            <h2
+              class="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl fade-in"
+            >
+              The Full Stack of Innovation
+            </h2>
+          </div>
+
+          <div
+            class="mt-16 grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3"
+          >
+            <div
+              class="p-8 bg-gray-light dark:bg-dark-card rounded-xl shadow-lg transition duration-300 hover:shadow-2xl hover:scale-[1.02] flex flex-col fade-in"
+            >
+              <div class="flex-shrink-0">
+                <i class="fa-solid fa-brain text-primary text-4xl"></i>
+              </div>
+              <h3
+                class="mt-4 text-xl font-bold text-gray-900 dark:text-white flex-grow"
+              >
+                AI & Machine Learning Development
+              </h3>
+              <p class="mt-3 text-gray-600 dark:text-gray-400">
+                Building custom, enterprise-grade AI models for prediction,
+                classification, computer vision, and generative text. We handle
+                everything from data pipeline creation to model deployment.
+              </p>
+              <a
+                href="#ai-deep-dive"
+                class="mt-4 text-primary font-medium hover:text-primary-dark transition duration-150 inline-flex items-center"
+              >
+                Learn More
+                <svg
+                  class="ml-1 w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+            </div>
+
+            <div
+              class="p-8 bg-gray-light dark:bg-dark-card rounded-xl shadow-lg transition duration-300 hover:shadow-2xl hover:scale-[1.02] flex flex-col fade-in"
+            >
+              <div class="flex-shrink-0">
+                <!-- <i class="fa-solid fa-code text-primary text-4xl"></i> -->
+                <i class="fa-solid fa-layer-group text-primary text-4xl"></i>
+              </div>
+              <h3
+                class="mt-4 text-xl font-bold text-gray-900 dark:text-white flex-grow"
+              >
+                Full-Stack Web & Mobile Development
+              </h3>
+              <p class="mt-3 text-gray-600 dark:text-gray-400">
+                Building fast, secure, and responsive applications using modern
+                frameworks (React, Vue, Node.js, Python/Django/FastAPI). We
+                specialize in user experience and performance optimization.
+              </p>
+              <a
+                href="#core-services"
+                class="mt-4 text-primary font-medium hover:text-primary-dark transition duration-150 inline-flex items-center"
+              >
+                Learn More
+                <svg
+                  class="ml-1 w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+            </div>
+
+            <div
+              class="p-8 bg-gray-light dark:bg-dark-card rounded-xl shadow-lg transition duration-300 hover:shadow-2xl hover:scale-[1.02] flex flex-col fade-in"
+            >
+              <div class="flex-shrink-0">
+                <i class="fa-solid fa-cloud text-primary text-4xl"></i>
+              </div>
+              <h3
+                class="mt-4 text-xl font-bold text-gray-900 dark:text-white flex-grow"
+              >
+                Cloud Architecture & DevOps
+              </h3>
+              <p class="mt-3 text-gray-600 dark:text-gray-400">
+                Designing scalable, resilient, and cost-effective infrastructure
+                on AWS, Azure, or GCP. Includes CI/CD pipeline automation,
+                containerization (Docker/Kubernetes), and security hardening.
+              </p>
+              <a
+                href="#core-services"
+                class="mt-4 text-primary font-medium hover:text-primary-dark transition duration-150 inline-flex items-center"
+              >
+                Learn More
+                <svg
+                  class="ml-1 w-4 h-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="ai-deep-dive"
+        class="py-20 sm:py-32 bg-gray-light dark:bg-dark-bg"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="lg:text-center">
+            <span
+              class="text-sm font-semibold tracking-wider text-primary uppercase fade-in"
+              >THE INTELLIGENCE EDGE</span
+            >
+            <h2
+              class="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl fade-in"
+            >
+              Our Structured AI Development Process
+            </h2>
+            <p
+              class="mt-4 text-xl text-gray-500 dark:text-gray-300 max-w-3xl mx-auto fade-in"
+            >
+              We follow a rigorous, proven methodology to ensure your custom AI
+              solution is accurate, scalable, and delivers measurable ROI.
+            </p>
+          </div>
+
+          <div class="mt-16 relative">
+            <div
+              class="hidden lg:block absolute inset-0 w-0.5 bg-gray-300 dark:bg-gray-700 mx-auto"
+            ></div>
+
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center py-8">
+              <div class="lg:col-span-1 lg:text-right fade-in">
+                <h3 class="text-2xl font-bold text-primary">
+                  01. Discovery & Data Strategy
+                </h3>
+                <p class="mt-2 text-lg text-gray-600 dark:text-gray-300">
+                  We define the AI use case, assess existing data quality, and
+                  establish a clear, quantifiable goal for the model's
+                  performance.
+                </p>
+              </div>
+              <div class="hidden lg:block lg:col-span-1"></div>
+            </div>
+
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center py-8">
+              <div class="hidden lg:block lg:col-span-1"></div>
+              <div class="lg:col-span-1 lg:text-left fade-in">
+                <h3 class="text-2xl font-bold text-primary">
+                  02. Model Training & Iteration
+                </h3>
+                <p class="mt-2 text-lg text-gray-600 dark:text-gray-300">
+                  Our specialists train, validate, and tune the model, selecting
+                  the optimal architecture (e.g., neural network, transformer)
+                  for your specific business problem.
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center py-8">
+              <div class="lg:col-span-1 lg:text-right fade-in">
+                <h3 class="text-2xl font-bold text-primary">
+                  03. Production Integration
+                </h3>
+                <p class="mt-2 text-lg text-gray-600 dark:text-gray-300">
+                  The trained model is wrapped into a secure, low-latency API
+                  and integrated seamlessly into your web, mobile, or enterprise
+                  systems.
+                </p>
+              </div>
+              <div class="hidden lg:block lg:col-span-1"></div>
+            </div>
+
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center py-8">
+              <div class="hidden lg:block lg:col-span-1"></div>
+              <div class="lg:col-span-1 lg:text-left fade-in">
+                <h3 class="text-2xl font-bold text-primary">
+                  04. Monitoring & Optimization
+                </h3>
+                <p class="mt-2 text-lg text-gray-600 dark:text-gray-300">
+                  Post-launch, we implement MLOps tools to monitor performance,
+                  detect model drift, and ensure continuous optimization and
+                  cost efficiency.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="engagement" class="py-20 sm:py-32 bg-white dark:bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <span
+              class="text-sm font-semibold tracking-wider text-primary uppercase fade-in"
+              >FLEXIBLE PARTNERSHIPS</span
+            >
+            <h2
+              class="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl fade-in"
+            >
+              Choose the Best Engagement Model
+            </h2>
+          </div>
+
+          <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div
+              class="p-8 bg-gray-light dark:bg-dark-card rounded-xl shadow-lg transition duration-300 hover:shadow-2xl hover:border-primary border-4 border-transparent fade-in"
+            >
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white">
+                Fixed Price
+              </h3>
+              <p class="mt-2 text-sm text-primary font-semibold">
+                Best for clearly defined projects
+              </p>
+              <p class="mt-4 text-gray-600 dark:text-gray-400">
+                Ideal when project scope, requirements, and deliverables are
+                fully documented and stable. You pay a set fee, and we deliver
+                the agreed-upon product.
+              </p>
+              <ul
+                class="mt-6 space-y-3 text-sm text-gray-700 dark:text-gray-300"
+              >
+                <li class="flex items-center">
+                  <i
+                    class="fa-solid fa-file-invoice-dollar text-primary text-1xl mr-4"
+                  ></i>
+                  Guaranteed budget
+                </li>
+                <li class="flex items-center">
+                  <i
+                    class="fa-solid fa-calendar-check text-primary text-1xl mr-4"
+                  ></i>
+                  Clear deadline
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="p-8 bg-white dark:bg-dark-card rounded-xl shadow-2xl transition duration-300 transform scale-[1.03] border-4 border-primary dark:border-primary hover:scale-[1.05] fade-in"
+            >
+              <span
+                class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white bg-primary-dark rounded-full"
+                >Recommended</span
+              >
+              <h3 class="mt-4 text-2xl font-bold text-gray-900 dark:text-white">
+                Time & Materials (T&M)
+              </h3>
+              <p class="mt-2 text-sm text-primary font-semibold">
+                Best for complex, evolving projects
+              </p>
+              <p class="mt-4 text-gray-600 dark:text-gray-400">
+                Provides maximum flexibility for projects that require agile
+                development, iterative feedback, and scope changes. You pay
+                based on the actual time spent by our team members.
+              </p>
+              <ul
+                class="mt-6 space-y-3 text-sm text-gray-700 dark:text-gray-300"
+              >
+                <li class="flex items-center">
+                  <i class="fa-solid fa-sliders text-primary text-1xl mr-4"></i>
+                  Maximum flexibility
+                </li>
+                <li class="flex items-center">
+                  <i
+                    class="fa-solid fa-arrows-rotate text-primary text-1xl mr-4"
+                  ></i>
+                  Iterative development
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="p-8 bg-gray-light dark:bg-dark-card rounded-xl shadow-lg transition duration-300 hover:shadow-2xl hover:border-primary border-4 border-transparent fade-in"
+            >
+              <h3 class="text-2xl font-bold text-gray-900 dark:text-white">
+                Dedicated Team
+              </h3>
+              <p class="mt-2 text-sm text-primary font-semibold">
+                Best for long-term strategic growth
+              </p>
+              <p class="mt-4 text-gray-600 dark:text-gray-400">
+                A full-time, integrated team (PM, Devs, QA) that works solely
+                for you, acting as an extension of your in-house staff. Perfect
+                for long-term product development and maintenance.
+              </p>
+              <ul
+                class="mt-6 space-y-3 text-sm text-gray-700 dark:text-gray-300"
+              >
+                <li class="flex items-center">
+                  <i class="fa-solid fa-key text-primary text-1xl mr-4"></i>
+                  Full resource control
+                </li>
+                <li class="flex items-center">
+                  <i
+                    class="fa-solid fa-book-open-reader text-primary text-1xl mr-4"
+                  ></i>
+                  Knowledge retention
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 bg-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+          <h2
+            class="text-4xl font-extrabold text-white sm:text-5xl tracking-tight"
+          >
+            Ready to Discuss Your Project?
+          </h2>
+          <p class="mt-4 text-xl text-white/90 max-w-2xl mx-auto">
+            Tell us about your technical challenges and business goals. Let's
+            design an intelligent solution together.
+          </p>
+          <button
+            id="cta-open-contact-modal"
+            class="mt-8 inline-flex items-center justify-center px-10 py-4 border border-transparent text-lg font-bold rounded-full shadow-2xl text-primary bg-white hover:bg-gray-100 transition duration-300 transform hover:scale-[1.05]"
+          >
+            Request a Free Consultation
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="bg-black text-gray-400 dark:bg-gray-900 dark:text-gray-400 transition-colors duration-500"
+    >
+      <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+          <div class="col-span-2 md:col-span-2">
+            <a
+              href="index.html"
+              class="text-2xl font-extrabold text-white tracking-tighter"
+            >
+              WM<span class="text-primary">Sols</span>
+            </a>
+            <p class="mt-4 text-sm max-w-xs">
+              Leading the intersection of AI and modern web development to
+              deliver scalable, intelligent software solutions worldwide.
+            </p>
+            <div id="contact" class="mt-6 space-y-2">
+              <h3
+                class="text-base font-semibold text-white tracking-wider uppercase"
+              >
+                Contact Information
+              </h3>
+              <p class="flex items-center text-sm">
+                <svg
+                  class="w-4 h-4 mr-2 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+                <a href="mailto:info@WMSols.com" class="hover:text-primary"
+                  >info@WMSols.com</a
+                >
+              </p>
+              <p class="flex items-center text-sm">
+                <svg
+                  class="w-4 h-4 mr-2 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z"
+                  />
+                </svg>
+                <span>+92 (335) 518-8878</span>
+              </p>
+              <p class="flex items-center text-sm">
+                <svg
+                  class="w-4 h-4 mr-2 text-primary"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <span>123 Tech Lane, Silicon Valley, CA</span>
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3
+              class="text-sm font-semibold text-white tracking-wider uppercase"
+            >
+              Product
+            </h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li>
+                <a href="#" class="text-primary transition duration-150"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="projects.html"
+                  class="hover:text-primary transition duration-150"
+                  >Projects</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-primary transition duration-150"
+                  >Pricing</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-sm font-semibold text-white tracking-wider uppercase"
+            >
+              Company
+            </h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li>
+                <a
+                  href="about.html"
+                  class="hover:text-primary transition duration-150"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="index.html"
+                  class="hover:text-primary transition duration-150"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="hover:text-primary transition duration-150"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3
+              class="text-sm font-semibold text-white tracking-wider uppercase"
+            >
+              Legal
+            </h3>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li>
+                <a href="#" class="hover:text-primary transition duration-150"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-primary transition duration-150"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-primary transition duration-150"
+                  >Security</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="mt-12 border-t border-gray-700 pt-8 flex flex-col md:flex-row items-center justify-between"
+        >
+          <p class="text-sm">&copy; 2025 WMSols. All rights reserved.</p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              class="text-gray-400 hover:text-primary transition duration-200"
+            >
+              <i
+                class="fa-brands fa-linkedin-in h-6 w-6 fill-currentColor text-2xl"
+              ></i>
+            </a>
+            <a
+              href="#"
+              aria-label="Twitter"
+              class="text-gray-400 hover:text-primary transition duration-200"
+            >
+              <i
+                class="fa-brands fa-x-twitter h-6 w-6 fill-currentColor text-2xl"
+              ></i>
+            </a>
+            <a
+              href="#"
+              aria-label="Dribbble"
+              class="text-gray-400 hover:text-primary transition duration-200"
+            >
+              <i
+                class="fa-brands fa-dribbble h-6 w-6 fill-currentColor text-2xl"
+              ></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      id="message-box"
+      class="fixed bottom-4 right-4 z-[100] p-4 rounded-lg text-white shadow-lg transform translate-x-full transition-transform duration-300"
+      role="alert"
+    >
+      <p id="message-text"></p>
+    </div>
+
+    <div
+      id="contact-modal"
+      class="hidden fixed inset-0 z-[90] modal-backdrop flex items-center justify-center p-4 transition-opacity duration-300"
+    >
+      <div
+        class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-lg mx-auto transform transition-transform duration-300 scale-95 opacity-0"
+        id="modal-content"
+      >
+        <div
+          class="flex justify-between items-center p-5 border-b dark:border-gray-700"
+        >
+          <h3 class="text-xl font-bold text-gray-900 dark:text-white">
+            Request a Free Consultation
+          </h3>
+          <button
+            id="close-modal"
+            class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <form id="contact-form" class="p-5 space-y-5">
+          <input
+            type="hidden"
+            name="access_key"
+            value="949734bc-4af3-4b7b-b73d-f498b654e2b7"
+          />
+          <input
+            type="hidden"
+            name="subject"
+            value="New Consultation Request from WMSols Services Page"
+          />
+          <input type="checkbox" name="botcheck" style="display: none" />
+
+          <div>
+            <label
+              for="name"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Full Name <span class="text-red-500">*</span></label
+            >
+            <input
+              type="text"
+              name="name"
+              id="name"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            />
+          </div>
+
+          <div>
+            <label
+              for="email"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Work Email <span class="text-red-500">*</span></label
+            >
+            <input
+              type="email"
+              name="email"
+              id="email"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            />
+          </div>
+
+          <div>
+            <label
+              for="service"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Service Interest <span class="text-red-500">*</span></label
+            >
+            <select
+              name="service_interest"
+              id="service"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            >
+              <option value="" disabled selected>
+                Select a primary service...
+              </option>
+              <option value="AI-Powered Mobile App Development">
+                AI-Powered Mobile App Development
+              </option>
+              <option value="Website Full Stack Development">
+                Website Full Stack Development
+              </option>
+              <option value="Custom AI Integration">
+                Custom AI Integration
+              </option>
+              <option value="Cloud Architecture & DevOps">
+                Cloud Architecture & DevOps
+              </option>
+              <option value="General Inquiry">
+                General Inquiry / Consultation
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="message"
+              class="block text-sm font-medium text-gray-700 dark:text-gray-300"
+              >Project Brief / Message
+              <span class="text-red-500">*</span></label
+            >
+            <textarea
+              name="message"
+              id="message"
+              rows="4"
+              required
+              class="mt-1 block w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg shadow-sm focus:ring-primary focus:border-primary"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            id="submit-button"
+            class="w-full inline-flex justify-center py-3 px-4 border border-transparent rounded-full shadow-md text-base font-medium text-white bg-primary hover:bg-primary-dark transition duration-300 disabled:opacity-50"
+            disabled
+          >
+            <span id="submit-text">Send Request</span>
+            <svg
+              id="loading-spinner"
+              class="animate-spin -ml-1 mr-3 h-5 w-5 text-white hidden"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              ></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              ></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="Services.js"></script>
+  </body>
+</html>
